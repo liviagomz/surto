@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lívia Gomz — UX/UI Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F5F2EC;
+  --ink:#0D0C0A;
+  --mist:#B8B0A2;
+  --gold:#C9A96E;
+  --sage:#8A9E8C;
+  --sky:#A8BCC8;
+  --accent:#D4C4B0;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{
+  width:8px;height:8px;
+  background:var(--ink);
+  border-radius:50%;
+  position:fixed;z-index:9999;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s ease,width 0.3s ease,height 0.3s ease,background 0.3s ease;
+}
+.cursor-follow{
+  width:36px;height:36px;
+  border:1px solid var(--ink);
+  border-radius:50%;
+  position:fixed;z-index:9998;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:left 0.12s ease,top 0.12s ease,width 0.3s ease,height 0.3s ease,opacity 0.3s ease;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 52px;
+  mix-blend-mode:multiply;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  letter-spacing:0.08em;
+  color:var(--ink);
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  opacity:0.55;
+  transition:opacity 0.3s ease;
+}
+.nav-links a:hover{opacity:1}
+
+/* ── HERO ── */
+#home{
+  position:relative;
+  height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 52px 60px;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-size:0.65rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-bottom:20px;
+  opacity:0;
+  animation:fadeUp 1s 0.3s forwards;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4.5rem,8vw,7.5rem);
+  font-weight:300;
+  line-height:0.9;
+  letter-spacing:-0.02em;
+  opacity:0;
+  animation:fadeUp 1.2s 0.5s forwards;
+}
+.hero-name em{
+  font-style:italic;
+  color:var(--gold);
+}
+.hero-descriptor{
+  margin-top:32px;
+  font-size:0.82rem;
+  line-height:1.8;
+  color:var(--mist);
+  max-width:260px;
+  opacity:0;
+  animation:fadeUp 1s 0.8s forwards;
+}
+.hero-cta-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:44px;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  opacity:0;
+  animation:fadeUp 1s 1s forwards;
+  transition:gap 0.3s ease;
+}
+.hero-cta-btn:hover{gap:20px}
+.hero-cta-btn::after{
+  content:'';
+  display:block;
+  width:40px;height:1px;
+  background:var(--ink);
+  transition:width 0.3s ease;
+}
+.hero-cta-btn:hover::after{width:60px}
+
+.hero-right{
+  position:relative;
+  overflow:hidden;
+}
+.hero-photo-wrap{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  animation:fadeIn 1.4s 0.2s forwards;
+}
+.hero-photo-wrap img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  filter:grayscale(15%) contrast(1.05);
+  transform:scale(1.05);
+  animation:zoomOut 8s 0.2s ease-out forwards;
+}
+.hero-right-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--cream) 0%,transparent 25%,transparent 85%,var(--cream) 100%);
+  z-index:1;
+}
+.hero-tags{
+  position:absolute;
+  bottom:60px;right:52px;
+  z-index:2;
+  display:flex;flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+  opacity:0;
+  animation:fadeIn 1s 1.2s forwards;
+}
+.hero-tag{
+  font-size:0.62rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--mist);
+  border:1px solid rgba(13,12,10,0.15);
+  padding:5px 14px;
+  border-radius:100px;
+}
+
+/* floating badge */
+.hero-badge{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;
+  width:110px;height:110px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  opacity:0;
+  animation:fadeIn 1s 1.4s forwards, rotateSlow 20s 1.4s linear infinite;
+}
+.hero-badge svg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  animation:rotateSlow 20s linear infinite;
+}
+.hero-badge-dot{
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* line divider */
+.hero-line{
+  position:absolute;
+  left:50%;top:10%;bottom:10%;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(13,12,10,0.12) 30%,rgba(13,12,10,0.12) 70%,transparent);
+  z-index:3;
+}
+
+/* MARQUEE */
+.marquee-wrap{
+  background:var(--ink);
+  overflow:hidden;
+  padding:18px 0;
+}
+.marquee-inner{
+  display:flex;
+  animation:marquee 18s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.1rem;
+  color:var(--cream);
+  padding:0 36px;
+  opacity:0.7;
+  white-space:nowrap;
+}
+.marquee-sep{
+  color:var(--gold);
+  opacity:1;
+}
+
+/* ── ABOUT ── */
+#about{
+  position:relative;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+.about-left{
+  padding:120px 52px 100px;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  position:relative;z-index:2;
+}
+.about-label{
+  font-size:0.65rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-bottom:24px;
+}
+.about-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:300;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  margin-bottom:40px;
+}
+.about-headline em{
+  font-style:italic;
+  color:var(--gold);
+}
+.about-body{
+  font-size:0.9rem;
+  line-height:1.9;
+  color:#3D3A34;
+  max-width:380px;
+  margin-bottom:20px;
+}
+.about-stats{
+  display:flex;gap:48px;
+  margin-top:52px;
+  padding-top:40px;
+  border-top:1px solid rgba(13,12,10,0.1);
+}
+.stat-num{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;
+  font-weight:300;
+  line-height:1;
+  color:var(--gold);
+}
+.stat-label{
+  display:block;
+  font-size:0.65rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-top:6px;
+}
+
+.about-right{
+  position:relative;
+  overflow:hidden;
+}
+.about-photo{
+  position:absolute;
+  inset:0;
+}
+.about-photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(0.7) brightness(0.95);
+}
+.about-photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--cream) 0%,transparent 35%);
+}
+.about-quote-float{
+  position:absolute;
+  bottom:80px;right:52px;left:80px;
+  z-index:3;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.5rem;
+  line-height:1.4;
+  color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,0.4);
+}
+.about-skills-float{
+  position:absolute;
+  top:52px;right:52px;
+  z-index:3;
+  display:flex;flex-wrap:wrap;
+  gap:8px;max-width:240px;
+  justify-content:flex-end;
+}
+.skill-pill{
+  font-size:0.6rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.4);
+  padding:5px 12px;
+  border-radius:100px;
+  backdrop-filter:blur(4px);
+}
+
+/* ── PROJECTS ── */
+#projects{
+  padding:120px 52px;
+  background:var(--ink);
+  color:var(--cream);
+}
+.projects-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:80px;
+}
+.projects-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;
+  line-height:1;
+}
+.projects-title em{font-style:italic;color:var(--gold)}
+.projects-sub{
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--mist);
+  max-width:200px;
+  text-align:right;
+  line-height:1.6;
+}
+.project-list{display:flex;flex-direction:column;gap:0}
+.project-item{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  align-items:center;
+  gap:32px;
+  padding:32px 0;
+  border-top:1px solid rgba(245,242,236,0.08);
+  cursor:none;
+  transition:padding 0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+.project-item::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(201,169,110,0.04);
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+.project-item:hover{padding:32px 24px}
+.project-item:hover::after{opacity:1}
+.project-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.72rem;
+  color:var(--mist);
+  opacity:0.5;
+}
+.project-info{}
+.project-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;
+  font-weight:300;
+  line-height:1;
+  color:var(--cream);
+  transition:color 0.3s ease;
+}
+.project-item:hover .project-name{color:var(--gold)}
+.project-tags{
+  display:flex;gap:12px;margin-top:8px;
+}
+.project-tag{
+  font-size:0.62rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--mist);
+  opacity:0.6;
+}
+.project-arrow{
+  font-size:1.2rem;
+  color:var(--mist);
+  opacity:0;
+  transform:translateX(-10px);
+  transition:opacity 0.3s ease,transform 0.3s ease;
+}
+.project-item:hover .project-arrow{opacity:1;transform:translateX(0)}
+
+/* coming soon badge */
+.soon-badge{
+  font-size:0.58rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(201,169,110,0.3);
+  padding:4px 10px;
+  border-radius:100px;
+}
+
+/* ── CONTACT / BRIEFING ── */
+#contact{
+  padding:120px 52px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+}
+.contact-left{}
+.contact-eyebrow{
+  font-size:0.65rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-bottom:24px;
+}
+.contact-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:300;
+  line-height:1.05;
+  margin-bottom:32px;
+}
+.contact-title em{font-style:italic;color:var(--gold)}
+.contact-body{
+  font-size:0.88rem;
+  line-height:1.9;
+  color:#5A5650;
+  margin-bottom:40px;
+}
+.contact-social{
+  display:flex;gap:28px;
+}
+.contact-social a{
+  font-size:0.65rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  opacity:0.45;
+  transition:opacity 0.3s;
+}
+.contact-social a:hover{opacity:1}
+
+.briefing-form{
+  display:flex;flex-direction:column;gap:0;
+}
+.form-field{
+  border-bottom:1px solid rgba(13,12,10,0.12);
+  padding:24px 0;
+  position:relative;
+}
+.form-field label{
+  display:block;
+  font-size:0.62rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--mist);
+  margin-bottom:10px;
+}
+.form-field input,
+.form-field textarea,
+.form-field select{
+  width:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  font-weight:300;
+  color:var(--ink);
+  resize:none;
+  appearance:none;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder{
+  color:rgba(13,12,10,0.25);
+}
+.form-field select{
+  cursor:none;
+}
+.form-options{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-top:4px;
+}
+.form-option{
+  font-size:0.7rem;
+  letter-spacing:0.12em;
+  padding:7px 16px;
+  border:1px solid rgba(13,12,10,0.18);
+  border-radius:100px;
+  cursor:none;
+  transition:all 0.25s ease;
+  color:var(--ink);
+  opacity:0.6;
+  user-select:none;
+}
+.form-option:hover,.form-option.active{
+  opacity:1;
+  border-color:var(--gold);
+  color:var(--gold);
+  background:rgba(201,169,110,0.05);
+}
+.form-submit{
+  margin-top:44px;
+  display:inline-flex;align-items:center;gap:16px;
+  background:var(--ink);
+  color:var(--cream);
+  border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.72rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:18px 36px;
+  cursor:none;
+  transition:background 0.3s ease,gap 0.3s ease;
+}
+.form-submit:hover{background:#2A2720;gap:24px}
+.form-submit::after{
+  content:'→';
+  font-size:1rem;
+  letter-spacing:0;
+}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  color:rgba(245,242,236,0.35);
+  padding:40px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer .f-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:0.95rem;
+  color:rgba(245,242,236,0.6);
+}
+footer .f-copy{font-size:0.65rem;letter-spacing:0.12em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes zoomOut{
+  from{transform:scale(1.08)}to{transform:scale(1)}
+}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@keyframes rotateSlow{
+  from{transform:rotate(0deg)}to{transform:rotate(360deg)}
+}
+@keyframes floatY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* REVEAL ON SCROLL */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.reveal.visible{
+  opacity:1;transform:translateY(0);
+}
+.reveal-right{
+  opacity:0;
+  transform:translateX(40px);
+  transition:opacity 0.9s ease,transform 0.9s ease;
+}
+.reveal-right.visible{
+  opacity:1;transform:translateX(0);
+}
+.delay-1{transition-delay:0.1s}
+.delay-2{transition-delay:0.22s}
+.delay-3{transition-delay:0.36s}
+.delay-4{transition-delay:0.5s}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-follow" id="curF"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">lívia gomz</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Start a project</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-line"></div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">UX / UI Design · Digital Strategy · Aesthetic</p>
+    <h1 class="hero-name">
+      Lívia<br><em>Gomz</em>
+    </h1>
+    <p class="hero-descriptor">
+      Sites that don't just look good —<br>
+      sites that work. Delivered in 7 days.
+    </p>
+    <a href="#contact" class="hero-cta-btn">Start a project</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="preview.webp" alt="Lívia Gomz" />
+    </div>
+    <div class="hero-right-overlay"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">UX / UI Design</span>
+      <span class="hero-tag">Digital Strategy</span>
+      <span class="hero-tag">Aesthetic</span>
+    </div>
+  </div>
+
+  <!-- rotating badge -->
+  <div class="hero-badge" style="left:50%;top:50%;transform:translate(-50%,-50%);position:absolute;z-index:4;width:110px;height:110px;display:flex;align-items:center;justify-content:center;">
+    <svg viewBox="0 0 110 110" style="position:absolute;inset:0;width:100%;height:100%;animation:rotateSlow 18s linear infinite;">
+      <path id="circ" d="M55,10 A45,45 0 1,1 54.99,10" fill="none"/>
+      <text font-size="9" font-family="DM Sans,sans-serif" letter-spacing="4.5" fill="rgba(13,12,10,0.4)">
+        <textPath href="#circ">AVAILABLE GLOBALLY · 7-DAY DELIVERY · </textPath>
+      </text>
+    </svg>
+    <div class="hero-badge-dot"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">sites that sell</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">7-day delivery</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">aesthetically precise</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">UX-driven</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">domain included</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">launch-ready</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">sites that sell</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">7-day delivery</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">aesthetically precise</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">UX-driven</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">domain included</span>
+    <span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">launch-ready</span>
+    <span class="marquee-item marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-left">
+    <p class="about-label reveal">The person behind the pixels</p>
+    <h2 class="about-headline reveal delay-1">
+      Multidisciplinary<br>by <em>design.</em>
+    </h2>
+    <p class="about-body reveal delay-2">
+      Fashion. Law. Fintech. Content. Five years across industries taught me one thing: people don't buy design — they buy feeling. I build sites that create both.
+    </p>
+    <p class="about-body reveal delay-3">
+      I don't guess what works. I research, I map, I craft. Every decision has a reason — even the ones that look effortless.
+    </p>
+    <div class="about-stats reveal delay-4">
+      <div>
+        <span class="stat-num">7</span>
+        <span class="stat-label">Days to deliver</span>
+      </div>
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Years in digital</span>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Industries served</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="about-photo">
+      <img src="Design_sem_nome__6_.png" alt="background" />
+      <div class="about-photo-overlay"></div>
+    </div>
+    <div class="about-skills-float reveal-right">
+      <span class="skill-pill">UX Research</span>
+      <span class="skill-pill">Interface Design</span>
+      <span class="skill-pill">Digital Strategy</span>
+      <span class="skill-pill">Copywriting</span>
+      <span class="skill-pill">No-code Build</span>
+      <span class="skill-pill">Visual Identity</span>
+    </div>
+    <div class="about-quote-float reveal-right delay-2">
+      "Great design feels inevitable.<br>Like it could never have been<br>any other way."
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="projects-header">
+    <h2 class="projects-title reveal">Selected<br><em>work</em></h2>
+    <p class="projects-sub reveal delay-2">Real businesses.<br>Real results.<br>Real fast.</p>
+  </div>
+
+  <div class="project-list">
+    <div class="project-item reveal">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <div class="project-name">Fintech Platform</div>
+        <div class="project-tags">
+          <span class="project-tag">UX Research</span>
+          <span class="project-tag">Interface Design</span>
+          <span class="project-tag">Strategy</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+    <div class="project-item reveal delay-1">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <div class="project-name">Law Firm Rebrand</div>
+        <div class="project-tags">
+          <span class="project-tag">Visual Identity</span>
+          <span class="project-tag">Web Design</span>
+          <span class="project-tag">Copywriting</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+    <div class="project-item reveal delay-2">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <div class="project-name">Content Studio</div>
+        <div class="project-tags">
+          <span class="project-tag">UX/UI</span>
+          <span class="project-tag">Digital Strategy</span>
+          <span class="project-tag">Launch Content</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </div>
+    <div class="project-item reveal delay-3">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <div class="project-name">International Brand</div>
+        <div class="project-tags">
+          <span class="project-tag">Brand Identity</span>
+          <span class="project-tag">Aesthetic Direction</span>
+        </div>
+      </div>
+      <span class="soon-badge">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT / BRIEFING ── -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="contact-eyebrow reveal">Start a project</p>
+    <h2 class="contact-title reveal delay-1">
+      Let's make<br>something<br><em>inevitable.</em>
+    </h2>
+    <p class="contact-body reveal delay-2">
+      Fill in the form and I'll get back to you within 24h. No calls before we both know it's a fit.
+    </p>
+    <div class="contact-social reveal delay-3">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Behance</a>
+    </div>
+  </div>
+
+  <div class="briefing-form reveal-right">
+    <div class="form-field">
+      <label>Your name</label>
+      <input type="text" placeholder="How should I call you?" />
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com" />
+    </div>
+    <div class="form-field">
+      <label>Your business</label>
+      <input type="text" placeholder="What do you do?" />
+    </div>
+    <div class="form-field">
+      <label>What do you need?</label>
+      <div class="form-options">
+        <span class="form-option" data-val="website">Website from scratch</span>
+        <span class="form-option" data-val="redesign">Redesign</span>
+        <span class="form-option" data-val="strategy">Digital strategy</span>
+        <span class="form-option" data-val="identity">Visual identity</span>
+        <span class="form-option" data-val="other">Not sure yet</span>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Your budget range</label>
+      <div class="form-options">
+        <span class="form-option" data-val="b1">Up to $1.5k</span>
+        <span class="form-option" data-val="b2">$1.5k – $3k</span>
+        <span class="form-option" data-val="b3">$3k – $6k</span>
+        <span class="form-option" data-val="b4">$6k+</span>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Tell me more</label>
+      <textarea rows="3" placeholder="What's the dream? What's broken? What do you want people to feel?"></textarea>
+    </div>
+    <button class="form-submit">Send briefing</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">lívia gomz</span>
+  <span class="f-copy">© 2025 · UX/UI Design · Available globally</span>
+</footer>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur');
+const curF=document.getElementById('curF');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animCursor(){
+  fx+=(mx-fx)*0.1;fy+=(my-fy)*0.1;
+  curF.style.left=fx+'px';curF.style.top=fy+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// Scroll reveal
+const revEls=document.querySelectorAll('.reveal,.reveal-right');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.15});
+revEls.forEach(el=>obs.observe(el));
+
+// Form options toggle
+document.querySelectorAll('.form-option').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    const grp=opt.closest('.form-options');
+    grp.querySelectorAll('.form-option').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
